@@ -1,5 +1,9 @@
 # Tick Loop
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Core orchestration in `src/daemon.rs` (`run_tick` + `BrainstemDaemon::run`).
 
 ## Interval Setup

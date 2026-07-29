@@ -1,5 +1,9 @@
 # Service Registry
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Config-driven map of **logical** service names the daemon may interact with. It does not spawn processes or open sockets by itself — it records which named services are enabled for this instance.
 
 ## Types

@@ -1,5 +1,9 @@
 # soma-daemon Binary
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Entry: `src/bin/soma_daemon.rs`. Thin wrapper over the library.
 
 ## CLI

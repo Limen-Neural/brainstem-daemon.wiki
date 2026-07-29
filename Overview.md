@@ -1,5 +1,9 @@
 # Overview
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 GitHub wiki map for **Limen-Neural/brainstem-daemon**, expanded from repo docs (README role matrix, AGENTS.md, `.devin/blueprint.yaml`) and source on `main` @ `8176c58`.
 
 Devin org wiki (if available in your org):  

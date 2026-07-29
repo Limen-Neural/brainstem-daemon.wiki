@@ -1,5 +1,9 @@
 # Role and Boundaries
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 `brainstem-daemon` is the **headless runtime process** for the Limen SNN stack. It owns inference-time execution, stimulus ingestion, spike publication, and applying neuromodulator inputs during `SpikingNetwork::step`. It does **not** own training, trading, mining, or hardware control.
 
 ## Ownership Matrix

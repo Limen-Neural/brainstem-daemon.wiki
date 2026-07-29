@@ -1,5 +1,9 @@
 # brainstem-daemon
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **High-performance spiking neural-network runtime written in Rust.**
 
 **Version:** 0.1.2 | **Edition:** 2024 | **License:** MIT OR Apache-2.0

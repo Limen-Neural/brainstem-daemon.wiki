@@ -1,5 +1,9 @@
 # Backend I/O
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Local pluggable I/O types live in `src/backend.rs`. They let the core library build and test **without** `corpus-ipc` or `zmq`.
 
 ## Types
