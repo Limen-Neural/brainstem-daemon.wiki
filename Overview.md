@@ -1,0 +1,32 @@
+# Overview
+
+GitHub wiki map for **Limen-Neural/brainstem-daemon**, expanded from repo docs (README role matrix, AGENTS.md, `.devin/blueprint.yaml`) and source on `main` @ `8176c58`.
+
+Devin org wiki (if available in your org):  
+https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-daemon?branch=main
+
+## Page Map
+
+| Page | Purpose |
+|------|---------|
+| [Home](Home) | Intro, ecosystem, quick commands |
+| [Getting Started](Getting-Started) | Build, config, run |
+| [Project Structure](Project-Structure) | Layout, features, modules |
+| [Architecture](Architecture) | Runtime diagram and ownership |
+| [Configuration](Configuration) | TOML fields and validation |
+| [Backend I/O](Backend-IO) | Traits, stub, ZMQ |
+| [Service Registry](Service-Registry) | Named services |
+| [Tick Loop](Tick-Loop) | Per-tick pipeline |
+| [Public API](Public-API) | Exported symbols |
+| [soma-daemon Binary](soma-daemon-Binary) | CLI and systemd |
+| [Docker](Docker) | Multi-stage images |
+| [CI and Quality](CI-and-Quality) | Actions and local gates |
+| [Testing](Testing) | Test inventory |
+| [Role and Boundaries](Role-and-Boundaries) | Ownership matrix |
+| [Glossary](Glossary) | Terms |
+
+---
+
+*Last updated: July 28, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `8176c58` (main)*

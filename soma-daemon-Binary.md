@@ -1,0 +1,62 @@
+# soma-daemon Binary
+
+Entry: `src/bin/soma_daemon.rs`. Thin wrapper over the library.
+
+## CLI
+
+```text
+soma-daemon [--config <path>]
+```
+
+| Flag | Default |
+|------|---------|
+| `--config` / `-c` | `dirs::config_dir()/soma/daemon.toml` or `./soma/daemon.toml` |
+
+Uses `clap` derive; `--version` / `--help` available.
+
+## Startup Sequence
+
+1. Parse CLI; resolve config path.
+2. `DaemonConfig::load` — print error and `exit(1)` on failure.
+3. **If `corpus-ipc` feature:** set env (before threads):
+   - `SPIKENAUT_ZMQ_READOUT_IPC` = `tcp://127.0.0.1:{spine_sub_port}`
+   - `CORPUS_IPC_ZMQ_READOUT_IPC` = same  
+   (uses `unsafe set_var` only before other threads exist.)
+4. Build single-thread Tokio runtime; `block_on(run)`.
+5. Init `tracing_subscriber` with `cfg.log_level`.
+6. Build `BackendPair`:
+   - **feature on:** `ZmqStimulusSource::with_channels`, `initialize(model_path)`, bind PUB on `spine_pub_port`, wrap `ZmqSpikeSink`
+   - **feature off:** `BackendPair::stub()`
+7. `BrainstemDaemon::try_with_backend` then `daemon.run().await`.
+
+## Systemd (user unit sketch)
+
+From README (Fedora-style):
+
+```ini
+[Unit]
+Description=Soma Spiking Network Daemon
+After=network.target
+
+[Service]
+ExecStart=%h/.cargo/bin/soma-daemon --config %h/.config/soma/daemon.toml
+Restart=on-failure
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=default.target
+```
+
+SELinux: allow TCP 5555/5556 as `user_tcp_port_t` if enforcing; restorecon on `~/.config/soma`.
+
+## Related
+
+- [Getting Started](Getting-Started)
+- [Configuration](Configuration)
+- [Backend I/O](Backend-IO)
+
+---
+
+*Last updated: July 28, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `8176c58` (main)*
