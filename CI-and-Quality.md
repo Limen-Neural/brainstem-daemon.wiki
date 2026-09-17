@@ -3,6 +3,7 @@
 ![Wiki hero](assets/hero-16x9.jpg)
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+*Refreshed 2026-09-16 by KAI @ `083cdea`*
 
 ## GitHub Actions (`.github/workflows/ci.yml`)
 
@@ -10,18 +11,24 @@
 |---------|-------|
 | Name | `CI` |
 | Triggers | push / PR to `main` |
-| Runner | `ubuntu-latest` |
+| Toolchain | Rust **1.97.1** (pinned; matches `rust-toolchain.toml` and `rust-version`) |
 
-### Steps
+### Jobs
 
-1. Checkout (SHA-pinned; no credentials persist).
-2. Install **libzmq3-dev** (so `--all-features` can build).
-3. Install **stable** Rust + rustfmt + clippy (dtolnay toolchain, SHA-pinned).
-4. Cache cargo registry/git/`target`.
-5. `cargo fmt --check`
-6. `cargo clippy --all-targets --all-features -- -D warnings`
-7. `cargo build --all-features`
-8. `cargo test --all-features`
+| Job | Runner | Features | Commands |
+|-----|--------|----------|----------|
+| `rustfmt` | `ubuntu-latest` | n/a | `cargo fmt --check` |
+| `stub` | `ubuntu-latest`, `macos-latest`, `windows-latest` | default (empty) | `cargo clippy --locked --all-targets -- -D warnings`, `cargo build --locked`, `cargo test --locked` (#49) |
+| `corpus-ipc` | `ubuntu-latest` | `--all-features` (enables optional `zmq` dep) | clippy, build, test |
+
+The `corpus-ipc` job installs `libzmq3-dev` first. macOS and Windows skip
+`corpus-ipc`: the GitHub-hosted images do not provide system `libzmq`, and
+installing it would make the portable stub matrix depend on optional native
+deps (`docs/ci.md`).
+
+**Static analysis:** DeepSource Rust + secrets analyzers are enabled via
+`.deepsource.toml` (#44). The Qodana workflow was removed after the Qodana
+Cloud membership expired (#38); there is no Qodana config in this repo.
 
 ## Local Parity
 
@@ -32,7 +39,7 @@ cargo check --no-default-features
 cargo check --features corpus-ipc
 cargo test --all-features
 # optional:
-cargo build --release --bin soma-daemon
+cargo build --release --bin brainstem-daemon
 ```
 
 Compiler header issues with vendored ZMQ:
@@ -41,18 +48,14 @@ Compiler header issues with vendored ZMQ:
 CC=gcc CXX=g++ cargo test --all-features
 ```
 
+The human checklist is in `REVIEW.md` (added #33 as a local quality gate).
+
 ## Agent Boundaries (AGENTS.md)
 
 - Inference-only; no trading/mining/hardware/training logic.
 - Do not make `corpus-ipc` / `zmq` required by default.
 - No secrets, model weights, or build artifacts in commits.
 - Prefer minimal Rust; fmt before commit.
-
-## Codacy / review
-
-- Actions pinned to commit SHAs.
-- SPDX headers on sources.
-- Dual MIT/Apache-2.0.
 
 ## Related
 
@@ -61,6 +64,6 @@ CC=gcc CXX=g++ cargo test --all-features
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

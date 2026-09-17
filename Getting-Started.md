@@ -25,13 +25,13 @@ git clone https://github.com/Limen-Neural/brainstem-daemon.git
 cd brainstem-daemon
 
 # Core (stub backend)
-cargo build --release --bin soma-daemon
+cargo build --release --bin brainstem-daemon
 
 # Full (ZMQ + corpus-ipc)
-cargo build --release --bin soma-daemon --features corpus-ipc
+cargo build --release --bin brainstem-daemon --features corpus-ipc
 ```
 
-Binary: `target/release/soma-daemon`.
+Binary: `target/release/brainstem-daemon`.
 
 ## Minimal Config
 
@@ -62,10 +62,10 @@ See [Configuration](Configuration) for field semantics and validation.
 
 ```bash
 # Default config path
-./target/release/soma-daemon
+./target/release/brainstem-daemon
 
 # Explicit config
-./target/release/soma-daemon --config /path/to/daemon.toml
+./target/release/brainstem-daemon --config /path/to/daemon.toml
 ```
 
 Logs:
@@ -99,11 +99,11 @@ cargo test --all-features
 
 - [Architecture](Architecture)
 - [Backend I/O](Backend-IO)
-- [soma-daemon Binary](soma-daemon-Binary)
+- [brainstem-daemon Binary](brainstem-daemon-Binary)
 - [Role and Boundaries](Role-and-Boundaries)
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

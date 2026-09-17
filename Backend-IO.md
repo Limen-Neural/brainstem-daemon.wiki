@@ -92,6 +92,16 @@ Default `ZmqStimulusSource::new()` uses `channels=0` (no split). Binary uses `wi
 
 Serializes `corpus_ipc::SpineMessage::Spikes(SpikeBatch { batch_id, timestamp, spikes, ... })` as JSON bytes on the PUB socket.
 
+## Stub vs `corpus-ipc`: which runs where (#48)
+
+| Configuration | Runs on | Notes |
+|---|---|---|
+| Default stub (no features) | Linux, macOS, Windows | Portable; no `libzmq` install needed |
+| `--all-features` (`corpus-ipc` + `zmq`) | Linux CI + local Linux | Installs `libzmq3-dev`; on macOS/Windows only after you install ZeroMQ yourself |
+
+CI keeps the stub matrix free of optional native deps; the Docker `core`
+target validates the same split inside a container. Details in `docs/ci.md`.
+
 ## Custom backends
 
 Implement the traits, box into `BackendPair`, then:
@@ -102,6 +112,6 @@ BrainstemDaemon::try_with_backend(cfg, pair)?;
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

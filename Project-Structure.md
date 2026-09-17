@@ -13,7 +13,7 @@ brainstem-daemon/
 │   ├── daemon.rs           # DaemonConfig, BrainstemDaemon, tick loop
 │   ├── backend.rs          # Traits, stub, optional ZMQ impl
 │   ├── registry.rs         # ServiceConfig, ServiceRegistry
-│   └── bin/soma_daemon.rs  # CLI entry: config load, backend select, run
+│   └── bin/brainstem_daemon.rs  # CLI entry: config load, backend select, run
 ├── .github/workflows/ci.yml
 ├── Dockerfile              # multi-stage: base → core | full → final
 ├── Cargo.toml / Cargo.lock
@@ -48,7 +48,7 @@ Temporary decoupling (issues #10–14 / PR #24): core quality work must not requ
 | name | `brainstem-daemon` |
 | version | `0.1.2` |
 | edition | `2024` |
-| binary | `soma-daemon` → `src/bin/soma_daemon.rs` |
+| binary | `brainstem-daemon` → `src/bin/brainstem_daemon.rs` |
 
 ## Dependencies (high level)
 
@@ -66,11 +66,11 @@ Temporary decoupling (issues #10–14 / PR #24): core quality work must not requ
 
 - lint: `fmt --check` + clippy all-features `-D warnings`
 - test: `cargo test --all-features`
-- build: release `soma-daemon`
+- build: release `brainstem-daemon`
 - note: default = stub; `--all-features` for ZeroMQ
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

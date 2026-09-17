@@ -34,7 +34,8 @@ Invalid `tick_rate_hz` (`0` or `> 1_000_000`) aborts `run()` with an error.
 
 ## Shutdown
 
-On Ctrl+C:
+On a termination signal — **`SIGINT` (Ctrl-C) on every platform, plus
+`SIGTERM`** (the default `systemctl stop` / `kill` signal) **on Unix** (#37):
 
 1. Break loop
 2. `backend.sink.flush()`
@@ -52,6 +53,6 @@ On Ctrl+C:
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

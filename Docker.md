@@ -4,14 +4,16 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Multi-stage `Dockerfile` for reproducible Linux builds.
+Multi-stage `Dockerfile` for reproducible Linux builds. There is **no image
+publishing workflow** (no `docker.yml`); this file is for local/CI validation
+only.
 
 ## Targets
 
 | Target | Purpose |
 |--------|---------|
-| `base` | `rust:1.85-bookworm`, install pinned `libzmq3-dev` / `pkgconf`, `cargo fetch` |
-| `core` | `cargo check/clippy/test --no-default-features` |
+| `base` | `rust:1.97.1-bookworm`, install pinned `libzmq3-dev` / `pkgconf`, `cargo fetch` |
+| `core` | `cargo check/clippy/test --no-default-features` (no `libzmq` needed at runtime) |
 | `full` | `cargo check/clippy/test --all-features` |
 | `final` (default) | From `full`; release build with `corpus-ipc`; non-root `appuser`; CMD `--help` |
 
@@ -31,7 +33,7 @@ docker build -t brainstem-daemon:full .
 ## Runtime Notes
 
 - Final image runs as UID **10001** (`appuser`).
-- `CMD` points at pre-built `/app/target/release/soma-daemon --help` (no compile at runtime).
+- `CMD` points at pre-built `/app/target/release/brainstem-daemon --help` (no compile at runtime).
 - Base stage still installs libzmq for fetch/full paths; core target validates the no-default-features feature set.
 
 ## Related
@@ -41,6 +43,6 @@ docker build -t brainstem-daemon:full .
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

@@ -16,7 +16,7 @@
 - Pluggable I/O: `StimulusSource` / `SpikeSink` / `BackendPair` (local types)
 - Default **stub** backend (no `libzmq`; core builds and tests stay pure Rust)
 - Optional **`corpus-ipc`** feature: ZeroMQ PUB/SUB via `corpus-ipc` + `zmq`
-- Binary: **`soma-daemon`** — thin CLI wrapper over the library
+- Binary: **`brainstem-daemon`** — thin CLI wrapper over the library (renamed from `soma-daemon` in #37)
 - Dual Docker targets (`core` / `full`) and GitHub Actions CI
 
 ## Start Here
@@ -31,7 +31,7 @@
 | [Service Registry](Service-Registry) | Named services, enable/disable |
 | [Tick Loop](Tick-Loop) | Ingress → decode → step → emit |
 | [Public API](Public-API) | Exported library surface |
-| [soma-daemon Binary](soma-daemon-Binary) | CLI, env vars, systemd notes |
+| [brainstem-daemon Binary](brainstem-daemon-Binary) | CLI, graceful shutdown, env vars, systemd notes |
 | [Docker](Docker) | Multi-stage `core` / `full` images |
 | [CI and Quality](CI-and-Quality) | GitHub Actions, local gates |
 | [Testing](Testing) | Unit tests and backend coverage |
@@ -54,13 +54,13 @@
 ## Quick Commands
 
 ```bash
-cargo build --release --bin soma-daemon
+cargo build --release --bin brainstem-daemon
 cargo test --all-features
 cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --check
 ```
 
-Default (no features) uses the **stub** backend. Enable ZeroMQ with `--features corpus-ipc` (needs `libzmq3-dev` / vendored zmq as appropriate).
+Default (no features) uses the **stub** backend. Enable ZeroMQ with `--features corpus-ipc` (needs `libzmq3-dev` / vendored zmq as appropriate). The daemon shuts down gracefully on **SIGINT** (all platforms) and **SIGTERM** (Unix): the tick loop breaks, then the sink is flushed and the source shut down.
 
 ## License
 
@@ -68,6 +68,6 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main, through PR #26)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

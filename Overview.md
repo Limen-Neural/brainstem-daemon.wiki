@@ -4,7 +4,7 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-GitHub wiki map for **Limen-Neural/brainstem-daemon**, expanded from repo docs (README role matrix, AGENTS.md, `.devin/blueprint.yaml`) and source on `main` @ `8176c58`.
+GitHub wiki map for **Limen-Neural/brainstem-daemon**, expanded from repo docs (README role matrix, AGENTS.md, `.devin/blueprint.yaml`) and source on `main` @ `083cdea`.
 
 Devin org wiki (if available in your org):  
 https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-daemon?branch=main
@@ -22,7 +22,7 @@ https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-
 | [Service Registry](Service-Registry) | Named services |
 | [Tick Loop](Tick-Loop) | Per-tick pipeline |
 | [Public API](Public-API) | Exported symbols |
-| [soma-daemon Binary](soma-daemon-Binary) | CLI and systemd |
+| [brainstem-daemon Binary](brainstem-daemon-Binary) | CLI and systemd |
 | [Docker](Docker) | Multi-stage images |
 | [CI and Quality](CI-and-Quality) | Actions and local gates |
 | [Testing](Testing) | Test inventory |
@@ -31,6 +31,6 @@ https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*

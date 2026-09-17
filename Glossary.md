@@ -7,7 +7,7 @@
 | Term | Definition | Pointer |
 |------|------------|---------|
 | **brainstem-daemon** | Crate / library name for the headless SNN runtime | `Cargo.toml` |
-| **soma-daemon** | Binary name | `src/bin/soma_daemon.rs` |
+| **brainstem-daemon** | Binary name | `src/bin/brainstem_daemon.rs` |
 | **BrainstemDaemon** | Runtime struct: config + registry + backend | `daemon.rs` |
 | **DaemonConfig** | TOML-deserialized configuration | `daemon.rs` |
 | **ServiceRegistry** | Map of enabled logical service names | `registry.rs` |
@@ -41,6 +41,6 @@
 
 ---
 
-*Last updated: July 28, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `8176c58` (main)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `083cdea` (main)*
