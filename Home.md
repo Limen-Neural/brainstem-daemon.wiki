@@ -69,6 +69,8 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI*
-*Package tip reference: `083cdea` (main)*
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `45beb52` (main)*
+
+*Devin DeepWiki: [brainstem-daemon](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-daemon?branch=main) @ `45beb52`*

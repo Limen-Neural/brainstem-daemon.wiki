@@ -3,7 +3,7 @@
 ![Wiki hero](assets/hero-16x9.jpg)
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-*Refreshed 2026-09-16 by KAI @ `083cdea`*
+*Refreshed 2026-09-16 by KAI @ `45beb52`*
 
 Entry: `src/bin/brainstem_daemon.rs`. Thin wrapper over the library.
 (Renamed from `brainstem-daemon` / `src/bin/brainstem_daemon.rs` in #37; the config
@@ -77,6 +77,6 @@ SELinux: allow TCP 5555/5556 as `user_tcp_port_t` if enforcing; restorecon on `~
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI*
-*Package tip reference: `083cdea` (main)*
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `45beb52` (main)*

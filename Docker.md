@@ -43,6 +43,6 @@ docker build -t brainstem-daemon:full .
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI*
-*Package tip reference: `083cdea` (main)*
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `45beb52` (main)*

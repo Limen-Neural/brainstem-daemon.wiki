@@ -3,7 +3,7 @@
 ![Wiki hero](assets/hero-16x9.jpg)
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-*Refreshed 2026-09-16 by KAI @ `083cdea`*
+*Refreshed 2026-09-16 by KAI @ `45beb52`*
 
 ## GitHub Actions (`.github/workflows/ci.yml`)
 
@@ -64,6 +64,6 @@ The human checklist is in `REVIEW.md` (added #33 as a local quality gate).
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI*
-*Package tip reference: `083cdea` (main)*
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `45beb52` (main)*

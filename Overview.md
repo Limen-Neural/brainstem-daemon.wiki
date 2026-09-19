@@ -4,7 +4,7 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-GitHub wiki map for **Limen-Neural/brainstem-daemon**, expanded from repo docs (README role matrix, AGENTS.md, `.devin/blueprint.yaml`) and source on `main` @ `083cdea`.
+GitHub wiki map for **Limen-Neural/brainstem-daemon**, expanded from repo docs (README role matrix, AGENTS.md, `.devin/blueprint.yaml`) and source on `main` @ `45beb52`.
 
 Devin org wiki (if available in your org):  
 https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-daemon?branch=main
@@ -31,6 +31,6 @@ https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI*
-*Package tip reference: `083cdea` (main)*
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `45beb52` (main)*
