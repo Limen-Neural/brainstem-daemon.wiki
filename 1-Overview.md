@@ -1,87 +1,76 @@
-<!-- DeepWiki source=Limen-Neural/brainstem-daemon branch=main locale=en commit=45beb527 generated_at=2026-09-19T01:06:30.486181 -->
-
 # Overview
+
+*Checked against `main` @ `57a3af6` (0.3.0).*
 
 <details>
 <summary>Relevant source files</summary>
 
-The following files were used as context for generating this wiki page:
-
-- [AGENTS.md](AGENTS.md)
-- [README.md](README.md)
-- [src/lib.rs](src/lib.rs)
+- [README.md](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1)
+- [AGENTS.md](https://github.com/Limen-Neural/brainstem-daemon/blob/main/AGENTS.md?plain=1)
+- [src/lib.rs](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/lib.rs)
+- [Cargo.toml](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml)
 
 </details>
 
+*Written from `main` @ `57a3af6` (0.3.0).*
 
+`brainstem-daemon` is a headless, **inference-only** spiking-neural-network runtime written in Rust ([README.md:11-14](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L11-L14)). It owns one `neuromod::SpikingNetwork` (`neuromod` 0.6.0) with `lif_count` LIF and `izh_count` Izhikevich neurons, and steps it at `tick_rate_hz` on whatever stimuli and neuromodulators arrive. Spikes go out through a pluggable sink. Training lives in `plasticity-lab`. Live restore freezes R-STDP (`reward_lr = 0`) so the daemon cannot retrain the loaded model ([2.4](2.4-Checkpoint-Loading-and-Model-Provenance)).
 
-The `brainstem-daemon` is a headless, inference-only spiking neural-network (SNN) runtime written in Rust [README.md:11-14](). It serves as the canonical execution engine for the Limen-Neural stack, driving the simulation of biological neuron models (such as LIF and Izhikevich) in a real-time, fixed-frequency loop [README.md:20-23](). 
+| | |
+|---|---|
+| Crate / binary | `brainstem-daemon` / `brainstem-daemon` (`src/bin/brainstem_daemon.rs`) |
+| Version | 0.3.0 in `Cargo.toml`; **not on crates.io**, no git tag or release |
+| Toolchain | Rust 1.98.1, edition 2024 |
+| Features | `default = []` (stub backend), `corpus-ipc` (ZeroMQ SUB/PUB via `corpus-ipc` 0.1.0 and `zmq` 0.10) |
 
-The daemon is designed with strict modularity, separating its core SNN logic from networking and hardware safety concerns through a pluggable backend system and independent process boundaries [README.md:28-35]().
+## Role in the Limen-Neural stack
 
-Sources: [README.md:11-35]()
+`thalamic-relay`, `corpus-ipc`, and `brainstem-daemon` are separate repositories and separate failure domains ([README.md:28-57](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L28-L57)):
 
-## Role in the Limen-Neural Stack
+- **thalamic-relay** owns sensory collection and hardware safety (NVML/GPU and CPU telemetry, thermal/power thresholds, GPU power-limit actuation). It keeps protecting the machine when Brainstem restarts.
+- **corpus-ipc** is the published wire/schema crate (`StimulusBatch`, `IpcMessage`, …). It has no `SpikingNetwork` and no hardware safety.
+- **brainstem-daemon** owns checkpoint restore and validation, the fixed-rate tick, stimulus/modulator ingress, spike egress, and runtime health.
 
-`brainstem-daemon` operates alongside `thalamic-relay` and `corpus-ipc` as distinct failure domains [README.md:28-31](). While `thalamic-relay` manages sensory collection and hardware safety (thermal/power thresholds, NVML/GPU telemetry), and `corpus-ipc` defines the published wire schemas, `brainstem-daemon` owns exclusively the software `SpikingNetwork` tick loop and inference execution [README.md:30-49]().
+Downstream, the README names `silicon-bridge` as a consumer of the ZeroMQ PUB spike stream when `corpus-ipc` is enabled. The daemon does not know what it does with the spikes ([README.md:438](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L438)).
 
-**System Integration Diagram**
+```mermaid
+graph LR
+    TR["thalamic-relay (sensory + safety)"] -->|"IpcMessage::Stimuli / Neuromodulators (JSON over ZMQ SUB)"| BD["brainstem-daemon"]
+    BD -->|"IpcMessage::Spikes (JSON over ZMQ PUB, loopback by default)"| SB["silicon-bridge and other subscribers"]
+    CI["corpus-ipc 0.1 (types and schema)"] -.->|"crate dependency"| BD
+    CI -.->|"crate dependency"| TR
+    BD --> SN["neuromod 0.6 SpikingNetwork"]
+```
+
+## Design constraints
+
+- **Inference only.** No optimisers or gradient code. R-STDP `reward_lr` is frozen on live restore.
+- **Fail closed.** Live mode (the default) refuses to tick unless a validated Spikenaut Distill sidecar restored into a network whose dimensions match the config. There is no fallback to a blank network. Non-finite ingress is rejected before `step` ([2.3.3](2.3.3-Non-Finite-Ingress-Rejection)).
+- **Bounded everything.** Class-isolated ingress queues with explicit overflow policies; rate-limited diagnostics; a finite PUB `SNDHWM` and `LINGER`; bounded shutdown.
+- **Separate failure domains.** Hardware safety stays in `thalamic-relay`.
+
+More on this: [1.1 Project Purpose and Design Constraints](1.1-Project-Purpose-and-Design-Constraints).
+
+## Crate layout
+
+Ten public modules ([src/lib.rs:6-15](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/lib.rs#L6-L15)): `backend`, `checkpoint`, `config`, `control`, `daemon`, `health`, `ingress`, `logging`, `registry`, `runtime`. `config` and `logging` are new in 0.3.0. See [1.3 Library API Surface](1.3-Library-API-Surface-srclibrs) and [2. Architecture](2-Architecture).
+
 ```mermaid
 graph TD
-    subgraph "LimenNeuralStack"
-        TR["thalamic-relay"] -- "Sensory/Safety" --> CI["corpus-ipc"]
-        CI -- "IngressPacket" --> BD["BrainstemDaemon"]
-        BD -- "SpikeEvent" --> SB["silicon-bridge"]
-    end
-
-    subgraph "CodeEntitySpace"
-        BD --> SN["neuromod::SpikingNetwork"]
-        BD --> SR["ServiceRegistry"]
-        BD --> BP["BackendPair"]
-        BD --> DG["src/daemon.rs"]
-    end
-
-    direction LR
+    BIN["src/bin/brainstem_daemon.rs"] --> CFG["config::DaemonConfig::load"]
+    BIN --> LOG["logging::resolve_filter"]
+    BIN --> CK["checkpoint::restore_network"]
+    BIN --> BD["daemon::BrainstemDaemon"]
+    BD --> TICK["daemon::run_tick"]
+    TICK --> ING["ingress::BoundedIngress"]
+    TICK --> BK["backend::StimulusSource / SpikeSink"]
+    TICK --> H["health::HealthHandle"]
+    BD --> CTL["control::serve_listener"]
+    BD --> REG["registry::ServiceRegistry"]
 ```
-Sources: [README.md:28-55](), [src/lib.rs:6-13]()
 
-## Key Design Constraints
+## Child pages
 
-The runtime operates under several strict constraints:
-* **Inference-Only**: Weight optimization and training reside entirely within the separate `plasticity-lab` project [README.md:13-14]().
-* **Fail-Closed Philosophy**: Startup requires valid model provenance; missing, corrupt, or non-finite checkpoints fail closed [AGENTS.md:95-97]().
-* **Process Isolation**: Hardware safety is maintained by `thalamic-relay` even if `brainstem-daemon` restarts or is unavailable [README.md:57]().
-
-For detailed discussions on these principles, see [Project Purpose and Design Constraints](#1.1).
-
-Sources: [README.md:13-14](), [README.md:57](), [AGENTS.md:95-97]()
-
-## Core Architecture and Library API
-
-The crate is structured around modular subsystems handling checkpointer state, control surfaces, health tracking, bounded ingress, and runtime execution [src/lib.rs:6-13](). 
-
-**Runtime Execution and Code Mapping**
-```mermaid
-graph TD
-    subgraph "CodeEntitySpace"
-        CLI["src/bin/brainstem_daemon.rs"] --> DC["DaemonConfig"]
-        DC --> BD["BrainstemDaemon"]
-        BD --> TK["src/daemon.rs:run_tick"]
-        TK --> BI["src/ingress::BoundedIngress"]
-        TK --> BK["src/backend.rs:BackendPair"]
-        TK --> HM["src/health::HealthMachine"]
-    end
-
-    direction LR
-```
-Sources: [src/lib.rs:6-29](), [src/bin/brainstem_daemon.rs:1-25]()
-
-## Child Pages
-
-For more in-depth exploration of the `brainstem-daemon` codebase, consult the following child pages:
-
-- **[Project Purpose and Design Constraints](#1.1)** — Detailed analysis of the inference-only mandate, fail-closed design, biological metaphors, and strict separation of concerns from hardware safety layers.
-- **[Changelog and Version History](#1.2)** — Version-by-version evolution, including the rename from `soma-daemon`, MSRV pinning to Rust 1.98.1, pluggable backends, and health state machine hardening.
-- **[Library API Surface (src/lib.rs)](#1.3)** — Complete module map of the crate and public re-exports available to downstream integrators.
-
-Sources: [README.md:1-101](), [src/lib.rs:1-29]()
+- [1.1 Project Purpose and Design Constraints](1.1-Project-Purpose-and-Design-Constraints)
+- [1.2 Changelog and Version History](1.2-Changelog-and-Version-History)
+- [1.3 Library API Surface (src/lib.rs)](1.3-Library-API-Surface-srclibrs)

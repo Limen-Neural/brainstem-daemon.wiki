@@ -1,50 +1,44 @@
 # brainstem-daemon
 
+![Banner](images/banner.jpg)
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-daemon?branch=main)
 
-![Wiki hero](assets/hero-16x9.jpg)
+**Headless, inference-only spiking-neural-network runtime in Rust. It restores a validated Spikenaut checkpoint, then drives a fixed-rate `SpikingNetwork` tick loop behind bounded, fail-closed ingress, a health state machine, an optional HTTP control surface, and pluggable stub / ZeroMQ (`corpus-ipc`) backends.**
 
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+| | |
+|--|--|
+| **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-15). |
+| **Tip (main)** | [`57a3af6`](https://github.com/Limen-Neural/brainstem-daemon/commit/57a3af665076530a704cb47f99d3383481121daa) (2026-10-14 03:32 UTC), *ci(release): qualify Cargo archives, rustdoc and fresh installs* |
+| **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
+| **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
+| **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
+| **Key dependencies** | `neuromod = "0.6.0"` (lock: 0.6.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
+| **License** | MIT OR Apache-2.0 |
+| **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
 
-**High-performance spiking neural-network runtime written in Rust.**
-
-
-
-
-| Page | Description |
-|------|-------------|
-| Overview | Full page map of this wiki |
-| Getting Started | Build, config, run, feature flags |
-| Project Structure | Layout, modules, Cargo features |
-| Architecture | Runtime model and tick pipeline |
-| Configuration | TOML fields, paths, validation |
-| Backend I/O | Traits, stub, ZMQ implementations |
-| Service Registry | Named services, enable/disable |
-| Tick Loop | Ingress → decode → step → emit |
-| Public API | Exported library surface |
-| brainstem-daemon Binary | CLI, graceful shutdown, env vars, systemd notes |
-| Docker | Multi-stage `core` / `full` images |
-| CI and Quality | GitHub Actions, local gates |
-| Testing | Unit tests and backend coverage |
-| Role and Boundaries | Ownership matrix vs sibling repos |
-| Glossary | Terms and constants |
-
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `45beb527`, branch `main`) by **Devin (Cognition)** against `main` @ `45beb52`.
-> Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/brainstem-daemon?branch=main)
+> [!IMPORTANT]
+> **Wiki refreshed to main @ `57a3af6` (0.3.0).** The previous wiki was a DeepWiki mirror of `45beb52` (2026-09-18). This refresh is written from the code. Where DeepWiki or Notion disagree, the code wins.
+> - **Config moved to `src/config.rs`** (#76). `DaemonConfig`, `RuntimeMode`, `DaemonConfig::load`, PUB socket validation, and `pub_endpoint` now live in the new `config` module. `brainstem_daemon::daemon` re-exports them, so old paths still compile. See [3.2](3.2-Configuration-Reference-DaemonConfig).
+> - **Bounded ZeroMQ PUB egress** (#74). New keys `spine_pub_bind_host` (default `127.0.0.1`, loopback instead of all interfaces), `spine_pub_sndhwm` (1000, must be > 0), `spine_pub_linger_ms` (0, must be >= 0), and `spine_pub_send_empty_batches` (true). `ZmqSpikeSink` now counts `attempted` / `suppressed` / `failed` sends in `SinkSendStats`. Subscriber-side loss is documented as unobservable. IPv6 bind hosts are bracketed. See [3.4](3.4-PUB-Egress-Lifecycle-Bind-Defaults-and-Loss-Semantics).
+> - **Fail-closed non-finite ingress** (#72, #73, LIM-1322 / #66). `NaN` / `±Inf` in stimuli or modulators is rejected before `SpikingNetwork::step` on every path. There are two gates in `run_tick` (backend packet, drained packet) and a held-modulator guard in `ZmqStimulusSource`. Each rejection is counted once, with a stable rate-limiter key. See [2.3.3](2.3.3-Non-Finite-Ingress-Rejection).
+> - **Logging and tick diagnostics** (#64, #65). `log_level` must be one of `error|warn|info|debug|trace`. A valid `RUST_LOG` overrides it; an invalid one prints one diagnostic and falls back. Repeated tick warnings go through `OccurrenceLimiter` (every 1,000 occurrences **and** at least 1 s apart). A 60 s heartbeat logs the counters. `RuntimeStats` gained five counters and is now `#[non_exhaustive]`. See [2.8](2.8-Logging-and-Tick-Diagnostics).
+> - **Packaged-release qualification in CI** (`57a3af6`). A fourth CI job, `packaged release (ubuntu)`, runs `.github/scripts/qualify-package.py` against the `.crate` archive. It checks contents, builds and tests the extracted crate, runs strict rustdoc, does isolated `cargo install` plus a CLI and signal smoke, builds an external consumer, and runs `cargo publish --dry-run`. Evidence is kept for 90 days. See [5.6](5.6-Packaged-Release-Qualification).
+> - The changelog's `[0.3.0] - 2026-09-18` section is still marked *pending crates.io publication*. `cargo publish`, a tag, and a GitHub release have not happened. See [1.2](1.2-Changelog-and-Version-History).
 
 ## Start here
 
 | Section | What's inside |
 |---------|---------------|
-| [1. Overview](1-Overview) | The brainstem-daemon is a headless, inference-only spiking neural-network (SNN) runtime written in Rust [READM… |
-| [2. Architecture](2-Architecture) | The brainstem-daemon is structured as a headless runtime for spiking neural networks, designed to bridge high-… |
-| [3. brainstem-daemon Binary](3-brainstem-daemon-Binary) | The brainstem-daemon binary is the headless executable entry point for the brainstem-daemon engine. It provide… |
-| [4. Testing and Fault Injection](4-Testing-and-Fault-Injection) | This page provides a high-level overview of the testing and fault-injection strategy employed in brainstem-dae… |
-| [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure) | This page provides a high-level overview of the brainstem-daemon build system, containerization strategy, CI/C… |
-| [6. Glossary](6-Glossary) | This glossary defines the technical terminology, biological metaphors, domain-specific concepts, and abbreviat… |
+| [1. Overview](1-Overview) | What the daemon is, where it sits in the Limen-Neural stack, design constraints, changelog, public API |
+| [2. Architecture](2-Architecture) | Tick loop, backends, bounded ingress, non-finite rejection, checkpoints, health, control surface, registry, logging |
+| [3. brainstem-daemon Binary](3-brainstem-daemon-Binary) | CLI, startup order, `DaemonConfig` reference, ZeroMQ IPC, PUB egress lifecycle |
+| [4. Testing and Fault Injection](4-Testing-and-Fault-Injection) | Deterministic harness, Thalamic smoke test, module suites, non-finite and PUB regression tests |
+| [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure) | Cargo manifest, Docker, CI, review gate, systemd, packaged-release qualification |
+| [6. Glossary](6-Glossary) | Terms, constants, and abbreviations |
 
 <details>
-<summary><b>Full index</b> — 29 pages</summary>
+<summary><b>Full index</b> (34 pages)</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Project Purpose and Design Constraints](1.1-Project-Purpose-and-Design-Constraints)
@@ -56,30 +50,33 @@
 - [2.3. Bounded Ingress Subsystem](2.3-Bounded-Ingress-Subsystem)
 - [2.3.1. Message Classes, Queues, and Overflow Policies](2.3.1-Message-Classes-Queues-and-Overflow-Policies)
 - [2.3.2. corpus-ipc Ingress Validation](2.3.2-corpus-ipc-Ingress-Validation)
+- [2.3.3. Non-Finite Ingress Rejection](2.3.3-Non-Finite-Ingress-Rejection) *(new)*
 - [2.4. Checkpoint Loading and Model Provenance](2.4-Checkpoint-Loading-and-Model-Provenance)
 - [2.5. Health State Machine](2.5-Health-State-Machine)
 - [2.6. Control Surface and Metrics Endpoints](2.6-Control-Surface-and-Metrics-Endpoints)
 - [2.7. Service Registry](2.7-Service-Registry)
+- [2.8. Logging and Tick Diagnostics](2.8-Logging-and-Tick-Diagnostics) *(new)*
 - [3. brainstem-daemon Binary](3-brainstem-daemon-Binary)
 - [3.1. Entry Point and Initialization Sequence](3.1-Entry-Point-and-Initialization-Sequence)
 - [3.2. Configuration Reference (DaemonConfig)](3.2-Configuration-Reference-DaemonConfig)
 - [3.3. IPC Interface (corpus-ipc and ZeroMQ)](3.3-IPC-Interface-corpus-ipc-and-ZeroMQ)
+- [3.4. PUB Egress Lifecycle, Bind Defaults, and Loss Semantics](3.4-PUB-Egress-Lifecycle-Bind-Defaults-and-Loss-Semantics) *(new)*
 - [4. Testing and Fault Injection](4-Testing-and-Fault-Injection)
 - [4.1. Deterministic Runtime Harness](4.1-Deterministic-Runtime-Harness)
 - [4.2. Thalamic Integration Smoke Test](4.2-Thalamic-Integration-Smoke-Test)
 - [4.3. Module Test Suites (health, ingress, checkpoint)](4.3-Module-Test-Suites-health-ingress-checkpoint)
+- [4.4. Non-Finite Ingress and PUB Regression Tests](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests) *(new)*
 - [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure)
 - [5.1. Cargo Manifest, Profiles, and Feature Flags](5.1-Cargo-Manifest-Profiles-and-Feature-Flags)
 - [5.2. Docker Build and Containerization](5.2-Docker-Build-and-Containerization)
 - [5.3. CI/CD Pipelines and Code Quality](5.3-CICD-Pipelines-and-Code-Quality)
 - [5.4. Local Review Gate and Contributor Workflow](5.4-Local-Review-Gate-and-Contributor-Workflow)
 - [5.5. systemd Deployment and SELinux](5.5-systemd-Deployment-and-SELinux)
+- [5.6. Packaged Release Qualification](5.6-Packaged-Release-Qualification) *(new)*
 - [6. Glossary](6-Glossary)
 
 </details>
 
 ---
 
-*Last updated: 2026-09-18*
-*Updated by: Devin (Cognition)*
-*Package tip reference: `45beb52` (main)*
+*Last refreshed: 2026-10-15 by Wiki Keeper (Grok Bot), written from `main` @ `57a3af6`.*

@@ -1,4 +1,8 @@
-## brainstem-daemon DeepWiki
+## brainstem-daemon wiki
+
+**0.3.0** · main `57a3af6` · MSRV 1.98.1
+
+- [Home](Home)
 
 - [1. Overview](1-Overview)
 - [1.1. Project Purpose and Design Constraints](1.1-Project-Purpose-and-Design-Constraints)
@@ -10,22 +14,27 @@
 - [2.3. Bounded Ingress Subsystem](2.3-Bounded-Ingress-Subsystem)
 - [2.3.1. Message Classes, Queues, and Overflow Policies](2.3.1-Message-Classes-Queues-and-Overflow-Policies)
 - [2.3.2. corpus-ipc Ingress Validation](2.3.2-corpus-ipc-Ingress-Validation)
+- [2.3.3. Non-Finite Ingress Rejection](2.3.3-Non-Finite-Ingress-Rejection)
 - [2.4. Checkpoint Loading and Model Provenance](2.4-Checkpoint-Loading-and-Model-Provenance)
 - [2.5. Health State Machine](2.5-Health-State-Machine)
 - [2.6. Control Surface and Metrics Endpoints](2.6-Control-Surface-and-Metrics-Endpoints)
 - [2.7. Service Registry](2.7-Service-Registry)
+- [2.8. Logging and Tick Diagnostics](2.8-Logging-and-Tick-Diagnostics)
 - [3. brainstem-daemon Binary](3-brainstem-daemon-Binary)
 - [3.1. Entry Point and Initialization Sequence](3.1-Entry-Point-and-Initialization-Sequence)
 - [3.2. Configuration Reference (DaemonConfig)](3.2-Configuration-Reference-DaemonConfig)
 - [3.3. IPC Interface (corpus-ipc and ZeroMQ)](3.3-IPC-Interface-corpus-ipc-and-ZeroMQ)
+- [3.4. PUB Egress Lifecycle, Bind Defaults, and Loss Semantics](3.4-PUB-Egress-Lifecycle-Bind-Defaults-and-Loss-Semantics)
 - [4. Testing and Fault Injection](4-Testing-and-Fault-Injection)
 - [4.1. Deterministic Runtime Harness](4.1-Deterministic-Runtime-Harness)
 - [4.2. Thalamic Integration Smoke Test](4.2-Thalamic-Integration-Smoke-Test)
 - [4.3. Module Test Suites (health, ingress, checkpoint)](4.3-Module-Test-Suites-health-ingress-checkpoint)
+- [4.4. Non-Finite Ingress and PUB Regression Tests](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests)
 - [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure)
 - [5.1. Cargo Manifest, Profiles, and Feature Flags](5.1-Cargo-Manifest-Profiles-and-Feature-Flags)
 - [5.2. Docker Build and Containerization](5.2-Docker-Build-and-Containerization)
 - [5.3. CI/CD Pipelines and Code Quality](5.3-CICD-Pipelines-and-Code-Quality)
 - [5.4. Local Review Gate and Contributor Workflow](5.4-Local-Review-Gate-and-Contributor-Workflow)
 - [5.5. systemd Deployment and SELinux](5.5-systemd-Deployment-and-SELinux)
+- [5.6. Packaged Release Qualification](5.6-Packaged-Release-Qualification)
 - [6. Glossary](6-Glossary)
