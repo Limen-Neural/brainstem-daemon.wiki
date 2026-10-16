@@ -9,13 +9,19 @@
 | | |
 |--|--|
 | **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-15). |
-| **Tip (main)** | [`57a3af6`](https://github.com/Limen-Neural/brainstem-daemon/commit/57a3af665076530a704cb47f99d3383481121daa) (2026-10-14 03:32 UTC), *ci(release): qualify Cargo archives, rustdoc and fresh installs* |
+| **Tip (main)** | [`dff30b0`](https://github.com/Limen-Neural/brainstem-daemon/commit/dff30b0) (2026-10-16 21:37 UTC), *fix(config): narrow numeric PUB host rejection and show overflow operands* |
 | **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
 | **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
 | **Key dependencies** | `neuromod = "0.6.0"` (lock: 0.6.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
+
+> [!NOTE]
+> **Updated 2026-10-16 to main @ `dff30b0`.**
+> - **One config gate** (`078e839` to `dff30b0`). `DaemonConfig::validate()` now runs in `load`, every constructor, and `restore_network`, before any checkpoint read or socket. It adds checks for zero or oversized dimensions (`MAX_NETWORK_INPUTS` = 1,048,576), `channels <= ingress.max_payload_len`, `control_bind` and PUB bind-host syntax. The binary exits 1 with the field name. See [3.2](3.2-Configuration-Reference-DaemonConfig#validation).
+> - **PUB release qualification** (#77). A Linux-only test launches the real binary and checks clean SIGTERM/SIGINT exit and port release; sink tests now cover failed sends, finite-linger teardown, and exact wire bytes. See [3.4](3.4-PUB-Egress-Lifecycle-Bind-Defaults-and-Loss-Semantics) and [4.4](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests).
+> - The README systemd unit gained `RestartSec=5s` and a start limit of 3 per 60 s ([5.5](5.5-systemd-Deployment-and-SELinux)).
 
 > [!IMPORTANT]
 > **Wiki refreshed to main @ `57a3af6` (0.3.0).** The previous wiki was a DeepWiki mirror of `45beb52` (2026-09-18). This refresh is written from the code. Where DeepWiki or Notion disagree, the code wins.
@@ -79,4 +85,4 @@
 
 ---
 
-*Last refreshed: 2026-10-15 by Wiki Keeper (Grok Bot), written from `main` @ `57a3af6`.*
+*Last refreshed: 2026-10-16 by Wiki Keeper (Grok Bot), written from `main` @ `dff30b0`.*

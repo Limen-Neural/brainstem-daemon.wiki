@@ -1,6 +1,6 @@
 # Architecture
 
-*Checked against `main` @ `57a3af6` (0.3.0).*
+*Checked against `main` @ `dff30b0` (0.3.0).*
 
 <details>
 <summary>Relevant source files</summary>
@@ -87,7 +87,7 @@ sequenceDiagram
     Bin->>Bin: "build BackendPair (ZMQ PUB: SNDHWM, LINGER, bind) or stub"
     Bin->>D: "try_with_backend(cfg, pair)"
     Bin->>D: "run_with_restored_network(network, provenance)"
-    D->>RL: "tick_rate_hz check, start_control, boot_network"
+    D->>RL: "start_control, boot_network (config validated in the constructor)"
     RL->>RL: "select: ticker, 60 s heartbeat, SIGINT/SIGTERM"
     RL->>RL: "on signal: BeginDrain, ingress.shutdown, stop_control, flush sink, shutdown source"
 ```
@@ -98,12 +98,13 @@ Details: [3.1 Entry Point](3.1-Entry-Point-and-Initialization-Sequence) and [2.1
 
 | Config | Consumed by |
 |---|---|
-| `tick_rate_hz`, `channels` | `run_loop` interval and stimulus buffer ([src/daemon.rs:186-212](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/daemon.rs#L186-L212)) |
-| `lif_count`, `izh_count`, `channels`, `runtime_mode`, `model_path` | `validate_neuron_count`, `checkpoint::restore_network`, `validate_restored_pair` |
+| every key | `DaemonConfig::validate()`, called by `load`, the constructors, and `restore_network` ([3.2](3.2-Configuration-Reference-DaemonConfig#validation)) |
+| `tick_rate_hz`, `channels` | `run_loop` interval and stimulus buffer ([src/daemon.rs:176-210](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/daemon.rs#L176-L210)) |
+| `lif_count`, `izh_count`, `channels`, `runtime_mode`, `model_path` | `checkpoint::restore_network`, `validate_restored_pair` |
 | `ingress` | `BoundedIngress::new` in `try_with_backend` |
 | `services` | `ServiceRegistry::from_configs` in `try_with_backend` |
 | `control_bind` | `start_control` in `run_loop` |
-| `log_level` | `DaemonConfig::load`, `try_with_backend` (validation), binary `resolve_filter` |
+| `log_level` | `validate()`, binary `resolve_filter` |
 | `spine_sub_port`, `spine_pub_*` | Binary only, with `corpus-ipc` ([src/bin/brainstem_daemon.rs:47-127](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/bin/brainstem_daemon.rs#L47-L127)) |
 
 ## Child pages

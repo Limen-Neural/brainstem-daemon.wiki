@@ -1,6 +1,6 @@
 ## brainstem-daemon wiki
 
-**0.3.0** · main `57a3af6` · MSRV 1.98.1
+**0.3.0** · main `dff30b0` · MSRV 1.98.1
 
 - [Home](Home)
 

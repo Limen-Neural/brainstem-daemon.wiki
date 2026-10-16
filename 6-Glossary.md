@@ -1,7 +1,7 @@
 
 # Glossary
 
-*Checked against `main` @ `57a3af6` (0.3.0).*
+*Checked against `main` @ `dff30b0` (0.3.0).*
 
 <details>
 <summary>Relevant source files</summary>
@@ -94,8 +94,10 @@ Sources:
 | Heartbeat | An `info` line every 60 s with tick count and the `RuntimeStats` counters | [src/daemon.rs:216-253](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/daemon.rs#L216-L253) |
 | `NonFiniteInput` / `first_non_finite` | The single non-finite choke point. It returns `Stimulus { index }` or `Modulator { index }` for the first NaN/±∞ in a packet. Display: `non-finite stimulus at index N` | [src/ingress/mod.rs:41-101](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/ingress/mod.rs#L41-L101) |
 | `rejected_batches` | `RuntimeStats` counter. It is bumped on a backend receive error, on a packet the backend flagged `rejected`, and on each non-finite rejection at either gate. A finite `rejected` packet is still admitted | [src/daemon.rs:36-60](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/daemon.rs#L36-L60) |
-| `SinkSendStats` | `ZmqSpikeSink` publisher-side counters: `attempted` (`send()` called), `suppressed` (empty batch withheld), `failed` (`send()` errored). Subscriber-side PUB loss is **not** measured | [src/backend.rs:366-379](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/backend.rs#L366-L379) |
-| `spine_pub_bind_host` | PUB bind host. Default `127.0.0.1`; set `0.0.0.0` to expose the socket | [src/config.rs:30-109](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/config.rs#L30-L109) |
+| `SinkSendStats` | `ZmqSpikeSink` publisher-side counters: `attempted` (`send()` called, including failed calls), `suppressed` (empty batch withheld), `failed` (`send()` errored, a subset of `attempted`). Subscriber-side PUB loss is **not** measured | [src/backend.rs:366-379](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/backend.rs#L366-L379) |
+| `spine_pub_bind_host` | PUB bind host. Default `127.0.0.1`; set `0.0.0.0` to expose the socket. Must be an IP literal, DNS hostname, or `*` | [src/config.rs:216-254](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/config.rs#L216-L254) |
+| `DaemonConfig::validate()` | Single config gate used by `load`, the constructors, and `restore_network` (2026-10-16) | [src/config.rs:116-151](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/config.rs#L116-L151) |
+| `MAX_NETWORK_INPUTS` | 1,048,576: cap on `(lif_count + izh_count) * channels` weight / per-input-state slots | [src/config.rs:15-17](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/config.rs#L15-L17) |
 | `spine_pub_sndhwm` / `spine_pub_linger_ms` | Explicit finite ZMQ send high-water mark (default `1000`) and `LINGER` (default `0`). Both are validated at load | [src/config.rs:139-158](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/config.rs#L139-L158) |
 | `spine_pub_send_empty_batches` | When `true` (default), a frame is sent every tick even with zero spikes | [src/backend.rs:443-497](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/backend.rs#L443-L497) |
 | `pub_endpoint` | Builds `tcp://host:port` for the PUB bind and brackets IPv6 literals. Reachable as `brainstem_daemon::config::pub_endpoint` and `brainstem_daemon::daemon::pub_endpoint` | [src/config.rs:160-172](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/config.rs#L160-L172) |
