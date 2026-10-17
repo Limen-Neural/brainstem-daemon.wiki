@@ -58,7 +58,7 @@ Sources: [Cargo.toml:1-54](https://github.com/Limen-Neural/brainstem-daemon/blob
 The project relies on `Cargo.toml` to manage metadata, minimum supported Rust version (MSRV) pinning, and optional features. The MSRV is strictly pinned to `1.98.1` across `Cargo.toml`, `rust-toolchain.toml`, and CI configurations [Cargo.toml:1-7](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L1-L7). 
 
 Key aspects covered in detail on the child page include:
-*   **Dependencies:** Core dependencies such as `neuromod` (0.6.0), `tokio`, `clap`, and `serde`, alongside optional ZeroMQ and `corpus-ipc` dependencies [Cargo.toml:32-46](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L32-L46).
+*   **Dependencies:** Core dependencies such as `neuromod` (0.7.0), `tokio`, `clap`, and `serde`, alongside optional ZeroMQ and `corpus-ipc` dependencies [Cargo.toml:32-47](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L32-L47).
 *   **Build Profiles:** Customized profiles (`dev`, `release`, `release-with-debug`, `test`, `bench`) tailored for inference performance, arithmetic safety, and profiling [Cargo.toml:60-98](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L60-L98).
 
 For details, see [Cargo Manifest, Profiles, and Feature Flags](5.1-Cargo-Manifest-Profiles-and-Feature-Flags).
@@ -101,7 +101,7 @@ Sources: [Dockerfile:1-60](https://github.com/Limen-Neural/brainstem-daemon/blob
 GitHub Actions (`.github/workflows/ci.yml`) has **four jobs**: `rustfmt`, the `stub` matrix (Linux, macOS, Windows), `corpus-ipc` (Linux, `--all-features`), and `packaged release (ubuntu)`, which qualifies the `.crate` archive [docs/ci.md:1-23](https://github.com/Limen-Neural/brainstem-daemon/blob/main/docs/ci.md?plain=1#L1-L23).
 
 *   **Checks:** Linting uses `cargo clippy` with a `-D warnings` policy, alongside formatting validations via `cargo fmt --check` [docs/ci.md:11-17](https://github.com/Limen-Neural/brainstem-daemon/blob/main/docs/ci.md?plain=1#L11-L17) [Dockerfile:34-36](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Dockerfile#L34-L36).
-*   **Static Analysis:** `.codacy.yml` and `.deepsource.toml` are in the repo. The Qodana workflow was removed in 0.3.0 ([CHANGELOG.md:126-130](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L126-L130)).
+*   **Static Analysis:** `.codacy.yml` and `.deepsource.toml` are in the repo. The Qodana workflow was removed in 0.3.0 ([CHANGELOG.md:148-150](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L148-L150)).
 
 For details, see [CI/CD Pipelines and Code Quality](5.3-CICD-Pipelines-and-Code-Quality).
 

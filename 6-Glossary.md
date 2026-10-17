@@ -41,7 +41,7 @@ The spine represents the central nervous system communication highway. In code c
 * **Spine Pub Port**: The TCP port where the daemon **binds** its ZMQ PUB socket for spike events. Since #74 the bind host is `spine_pub_bind_host`, which defaults to `127.0.0.1` [README.md:155-165](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L155-L165).
 
 ### Neuromodulators
-Chemical regulating signals (such as dopamine, serotonin, acetylcholine, and norepinephrine) that modulate synaptic plasticity and neural excitability within the `neuromod::SpikingNetwork` [CHANGELOG.md:99-104](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L99-L104). Decoded from incoming IPC payloads and passed into each tick [src/ingress/corpus.rs:100-130](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/ingress/corpus.rs#L100-L130).
+Chemical regulating signals (such as dopamine, serotonin, acetylcholine, and norepinephrine) that modulate synaptic plasticity and neural excitability within the `neuromod::SpikingNetwork` [CHANGELOG.md:119-124](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L119-L124). Decoded from incoming IPC payloads and passed into each tick [src/ingress/corpus.rs:100-130](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/ingress/corpus.rs#L100-L130).
 
 ### Tick / Tick Loop
 The fundamental unit of time execution within the daemon. Driven by a fixed-rate `tokio::time::interval`, each tick executes `run_tick`, processing queued ingress packets, stepping the SNN engine, and emitting spike events [README.md:20-24](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L20-L24).

@@ -14,7 +14,7 @@
 
 *Written from `main` @ `57a3af6` (0.3.0).*
 
-`brainstem-daemon` is a headless, **inference-only** spiking-neural-network runtime written in Rust ([README.md:11-14](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L11-L14)). It owns one `neuromod::SpikingNetwork` (`neuromod` 0.6.0) with `lif_count` LIF and `izh_count` Izhikevich neurons, and steps it at `tick_rate_hz` on whatever stimuli and neuromodulators arrive. Spikes go out through a pluggable sink. Training lives in `plasticity-lab`. Live restore freezes R-STDP (`reward_lr = 0`) so the daemon cannot retrain the loaded model ([2.4](2.4-Checkpoint-Loading-and-Model-Provenance)).
+`brainstem-daemon` is a headless, **inference-only** spiking-neural-network runtime written in Rust ([README.md:11-14](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L11-L14)). It owns one `neuromod::SpikingNetwork` (`neuromod` 0.7.0) with `lif_count` LIF and `izh_count` Izhikevich neurons, and steps it at `tick_rate_hz` on whatever stimuli and neuromodulators arrive. Spikes go out through a pluggable sink. Training lives in `plasticity-lab`. Live restore freezes R-STDP (`reward_lr = 0`) so the daemon cannot retrain the loaded model ([2.4](2.4-Checkpoint-Loading-and-Model-Provenance)).
 
 | | |
 |---|---|
@@ -39,7 +39,7 @@ graph LR
     BD -->|"IpcMessage::Spikes (JSON over ZMQ PUB, loopback by default)"| SB["silicon-bridge and other subscribers"]
     CI["corpus-ipc 0.1 (types and schema)"] -.->|"crate dependency"| BD
     CI -.->|"crate dependency"| TR
-    BD --> SN["neuromod 0.6 SpikingNetwork"]
+    BD --> SN["neuromod 0.7 SpikingNetwork"]
 ```
 
 ## Design constraints

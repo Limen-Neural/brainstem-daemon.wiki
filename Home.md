@@ -9,16 +9,17 @@
 | | |
 |--|--|
 | **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-16). |
-| **Tip (main)** | [`da8a040`](https://github.com/Limen-Neural/brainstem-daemon/commit/da8a040) (2026-10-17 00:26 UTC), *chore: configure Dependabot version updates (LIM-1536) (#84)* |
+| **Tip (main)** | [`8c3c1f8`](https://github.com/Limen-Neural/brainstem-daemon/commit/8c3c1f8) (2026-10-17 04:04 UTC), *Merge pull request #95: deps: bump neuromod to 0.7.0 (LIM-1509)* |
 | **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
 | **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
-| **Key dependencies** | `neuromod = "0.6.0"` (lock: 0.6.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
+| **Key dependencies** | `neuromod = "0.7.0"` (lock: 0.7.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
 
 > [!NOTE]
-> **Updated 2026-10-16 to main @ `da8a040`.**
+> **Updated 2026-10-16 to main @ `8c3c1f8`.**
+> - **neuromod 0.7.0** (#95, LIM-1509). The pin moved from crates.io `0.6.0` to `0.7.0` (Cargo range `>=0.7.0, <0.8.0`). `SpikingNetwork::step(stimuli, &modulators)` is unchanged, and the daemon does not match `StepError` exhaustively, so the tick path did not change. Live restore still sets `reward_lr = 0` and still rejects sidecars that carry `output_weights`. See [5.1](5.1-Cargo-Manifest-Profiles-and-Feature-Flags#dependencies-and-crate-ecosystem).
 > - **Dependabot** (`da8a040`, #84). Weekly `cargo`, `github-actions`, and `docker` update PRs; the `rust` base image is left to the manual MSRV bump. See [5.3](5.3-CICD-Pipelines-and-Code-Quality#dependency-updates-dependabot).
 > - **One config gate** (`078e839` to `dff30b0`). `DaemonConfig::validate()` now runs in `load`, every constructor, and `restore_network`, before any checkpoint read or socket. It adds checks for zero or oversized dimensions (`MAX_NETWORK_INPUTS` = 1,048,576), `channels <= ingress.max_payload_len`, `control_bind` and PUB bind-host syntax. The binary exits 1 with the field name. See [3.2](3.2-Configuration-Reference-DaemonConfig#validation).
 > - **PUB release qualification** (#77). A Linux-only test launches the real binary and checks clean SIGTERM/SIGINT exit and port release; sink tests now cover failed sends, finite-linger teardown, and exact wire bytes. See [3.4](3.4-PUB-Egress-Lifecycle-Bind-Defaults-and-Loss-Semantics) and [4.4](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests).
