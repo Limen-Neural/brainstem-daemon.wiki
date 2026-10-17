@@ -8,8 +8,8 @@
 
 | | |
 |--|--|
-| **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-15). |
-| **Tip (main)** | [`dff30b0`](https://github.com/Limen-Neural/brainstem-daemon/commit/dff30b0) (2026-10-16 21:37 UTC), *fix(config): narrow numeric PUB host rejection and show overflow operands* |
+| **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-16). |
+| **Tip (main)** | [`da8a040`](https://github.com/Limen-Neural/brainstem-daemon/commit/da8a040) (2026-10-17 00:26 UTC), *chore: configure Dependabot version updates (LIM-1536) (#84)* |
 | **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
 | **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
@@ -18,7 +18,8 @@
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
 
 > [!NOTE]
-> **Updated 2026-10-16 to main @ `dff30b0`.**
+> **Updated 2026-10-16 to main @ `da8a040`.**
+> - **Dependabot** (`da8a040`, #84). Weekly `cargo`, `github-actions`, and `docker` update PRs; the `rust` base image is left to the manual MSRV bump. See [5.3](5.3-CICD-Pipelines-and-Code-Quality#dependency-updates-dependabot).
 > - **One config gate** (`078e839` to `dff30b0`). `DaemonConfig::validate()` now runs in `load`, every constructor, and `restore_network`, before any checkpoint read or socket. It adds checks for zero or oversized dimensions (`MAX_NETWORK_INPUTS` = 1,048,576), `channels <= ingress.max_payload_len`, `control_bind` and PUB bind-host syntax. The binary exits 1 with the field name. See [3.2](3.2-Configuration-Reference-DaemonConfig#validation).
 > - **PUB release qualification** (#77). A Linux-only test launches the real binary and checks clean SIGTERM/SIGINT exit and port release; sink tests now cover failed sends, finite-linger teardown, and exact wire bytes. See [3.4](3.4-PUB-Egress-Lifecycle-Bind-Defaults-and-Loss-Semantics) and [4.4](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests).
 > - The README systemd unit gained `RestartSec=5s` and a start limit of 3 per 60 s ([5.5](5.5-systemd-Deployment-and-SELinux)).
@@ -85,4 +86,4 @@
 
 ---
 
-*Last refreshed: 2026-10-16 by Wiki Keeper (Grok Bot), written from `main` @ `dff30b0`.*
+*Last refreshed: 2026-10-16 by Wiki Keeper (Grok Bot), written from `main` @ `da8a040`.*
