@@ -8,14 +8,19 @@
 
 | | |
 |--|--|
-| **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-16). |
-| **Tip (main)** | [`8c3c1f8`](https://github.com/Limen-Neural/brainstem-daemon/commit/8c3c1f8) (2026-10-17 04:04 UTC), *Merge pull request #95: deps: bump neuromod to 0.7.0 (LIM-1509)* |
+| **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-22). |
+| **Tip (main)** | [`6bf26dc`](https://github.com/Limen-Neural/brainstem-daemon/commit/6bf26dc), *experiment(usefulness): pre-registered daemon vs direct-engine workload (#70) (#94)* |
 | **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
 | **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
 | **Key dependencies** | `neuromod = "0.7.0"` (lock: 0.7.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
+
+> [!NOTE]
+> **Updated 2026-10-22 to main @ `6bf26dc`.**
+> - **Usefulness experiment** (#94, issue #70, LIM-1457). `experiments/usefulness/` holds a pre-registered comparison of the daemon with a direct-engine baseline on a synthetic, untrained 16-neuron fixture, plus two `corpus-ipc` example drivers. The committed run passed every check: spike output equals the baseline and an independent reference on all 20,000 ticks, daemon-live p99 is about 3 µs per tick, and all 200 ZeroMQ pulses arrived through the real binary. It is not release qualification. See [4.5](4.5-Usefulness-Experiment).
+> - `CLAUDE.md` (#97) is excluded from the crate and from Codacy. Dependabot bumped `tokio` (1.53.3), `serde`, `serde_json`, `anyhow`, and the pinned `actions/checkout` (v7.0.1), `actions/cache` (v6.1.0), and `actions/upload-artifact` (v7.0.2) SHAs in CI. No runtime change.
 
 > [!NOTE]
 > **Updated 2026-10-16 to main @ `8c3c1f8`.**
@@ -41,12 +46,12 @@
 | [1. Overview](1-Overview) | What the daemon is, where it sits in the Limen-Neural stack, design constraints, changelog, public API |
 | [2. Architecture](2-Architecture) | Tick loop, backends, bounded ingress, non-finite rejection, checkpoints, health, control surface, registry, logging |
 | [3. brainstem-daemon Binary](3-brainstem-daemon-Binary) | CLI, startup order, `DaemonConfig` reference, ZeroMQ IPC, PUB egress lifecycle |
-| [4. Testing and Fault Injection](4-Testing-and-Fault-Injection) | Deterministic harness, Thalamic smoke test, module suites, non-finite and PUB regression tests |
+| [4. Testing and Fault Injection](4-Testing-and-Fault-Injection) | Deterministic harness, Thalamic smoke test, module suites, non-finite and PUB regression tests, usefulness experiment |
 | [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure) | Cargo manifest, Docker, CI, review gate, systemd, packaged-release qualification |
 | [6. Glossary](6-Glossary) | Terms, constants, and abbreviations |
 
 <details>
-<summary><b>Full index</b> (34 pages)</summary>
+<summary><b>Full index</b> (35 pages)</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Project Purpose and Design Constraints](1.1-Project-Purpose-and-Design-Constraints)
@@ -73,7 +78,8 @@
 - [4.1. Deterministic Runtime Harness](4.1-Deterministic-Runtime-Harness)
 - [4.2. Thalamic Integration Smoke Test](4.2-Thalamic-Integration-Smoke-Test)
 - [4.3. Module Test Suites (health, ingress, checkpoint)](4.3-Module-Test-Suites-health-ingress-checkpoint)
-- [4.4. Non-Finite Ingress and PUB Regression Tests](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests) *(new)*
+- [4.4. Non-Finite Ingress and PUB Regression Tests](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests)
+- [4.5. Usefulness Experiment](4.5-Usefulness-Experiment) *(new)*
 - [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure)
 - [5.1. Cargo Manifest, Profiles, and Feature Flags](5.1-Cargo-Manifest-Profiles-and-Feature-Flags)
 - [5.2. Docker Build and Containerization](5.2-Docker-Build-and-Containerization)
@@ -87,4 +93,4 @@
 
 ---
 
-*Last refreshed: 2026-10-16 by Wiki Keeper (Grok Bot), written from `main` @ `da8a040`.*
+*Last refreshed: 2026-10-22 by Wiki Keeper (Grok Bot), written from `main` @ `6bf26dc`.*

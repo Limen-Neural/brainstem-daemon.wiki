@@ -113,3 +113,9 @@ For the full list and per-file counts at `57a3af6`, see [Non-Finite Ingress and 
 The packaged-release CI job also runs the full test suite against the **extracted `.crate`**, in both stub and `corpus-ipc` modes ([5.6](5.6-Packaged-Release-Qualification)).
 
 Sources: [src/daemon.rs:1500-2210](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/daemon.rs#L1500-L2210), [src/backend.rs:560-950](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/backend.rs#L560-L950)
+
+---
+
+## 4.5. Usefulness Experiment
+
+#94 (`6bf26dc`, issue #70) added a pre-registered experiment under `experiments/usefulness/` that runs the daemon (live and simulation) and a direct `SpikingNetwork::step` baseline on a synthetic 16-neuron fixture, checks per-tick spike equality against an independent Python reference, and measures latency, throughput, memory, and ZeroMQ end-to-end delivery through the real binary. It is not a test target and not part of CI or release qualification. The committed run at `d3f3693` passed every pre-registered check (daemon-live p99 under 3 µs per tick). See [Usefulness Experiment](4.5-Usefulness-Experiment).

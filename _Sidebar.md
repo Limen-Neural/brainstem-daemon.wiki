@@ -1,6 +1,6 @@
 ## brainstem-daemon wiki
 
-**0.3.0** · main `dff30b0` · MSRV 1.98.1
+**0.3.0** · main `6bf26dc` · MSRV 1.98.1
 
 - [Home](Home)
 
@@ -30,6 +30,7 @@
 - [4.2. Thalamic Integration Smoke Test](4.2-Thalamic-Integration-Smoke-Test)
 - [4.3. Module Test Suites (health, ingress, checkpoint)](4.3-Module-Test-Suites-health-ingress-checkpoint)
 - [4.4. Non-Finite Ingress and PUB Regression Tests](4.4-Non-Finite-Ingress-and-PUB-Regression-Tests)
+- [4.5. Usefulness Experiment](4.5-Usefulness-Experiment)
 - [5. Build, Deployment, and Infrastructure](5-Build-Deployment-and-Infrastructure)
 - [5.1. Cargo Manifest, Profiles, and Feature Flags](5.1-Cargo-Manifest-Profiles-and-Feature-Flags)
 - [5.2. Docker Build and Containerization](5.2-Docker-Build-and-Containerization)
