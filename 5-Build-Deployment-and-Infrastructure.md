@@ -15,7 +15,7 @@
 
 
 
-This page provides a high-level overview of the `brainstem-daemon` build system, containerization strategy, CI/CD pipelines, local review gates, and production deployment procedures. The project targets reproducible builds using Rust 1.98.1 and supports both lightweight core execution and feature-rich IPC via ZeroMQ.
+This page provides a high-level overview of the `brainstem-daemon` build system, containerization strategy, CI/CD pipelines, local review gates, and production deployment procedures. The project targets reproducible builds using Rust 1.99.0 and supports both lightweight core execution and feature-rich IPC via ZeroMQ.
 
 For detailed technical references, see the child pages:
 - Cargo Manifest, Profiles, and Feature Flags: [Cargo Manifest, Profiles, and Feature Flags](5.1-Cargo-Manifest-Profiles-and-Feature-Flags)
@@ -55,7 +55,7 @@ Sources: [Cargo.toml:1-54](https://github.com/Limen-Neural/brainstem-daemon/blob
 
 ## Cargo Manifest, Profiles, and Feature Flags
 
-The project relies on `Cargo.toml` to manage metadata, minimum supported Rust version (MSRV) pinning, and optional features. The MSRV is strictly pinned to `1.98.1` across `Cargo.toml`, `rust-toolchain.toml`, and CI configurations [Cargo.toml:1-7](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L1-L7). 
+The project relies on `Cargo.toml` to manage metadata, minimum supported Rust version (MSRV) pinning, and optional features. The MSRV is strictly pinned to `1.99.0` across `Cargo.toml`, `rust-toolchain.toml`, and CI configurations [Cargo.toml:1-7](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L1-L7). 
 
 Key aspects covered in detail on the child page include:
 *   **Dependencies:** Core dependencies such as `neuromod` (0.7.0), `tokio`, `clap`, and `serde`, alongside optional ZeroMQ and `corpus-ipc` dependencies [Cargo.toml:32-47](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Cargo.toml#L32-L47).
@@ -67,13 +67,13 @@ Sources: [Cargo.toml:1-98](https://github.com/Limen-Neural/brainstem-daemon/blob
 
 ## Docker Build and Containerization
 
-Containerization is managed via a multi-stage `Dockerfile` based on `rust:1.98.1-bookworm` [Dockerfile:1-10](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Dockerfile#L1-L10). The build setup separates lightweight core builds from full ZeroMQ-enabled builds.
+Containerization is managed via a multi-stage `Dockerfile` based on `rust:1.99.0-bookworm` [Dockerfile:1-10](https://github.com/Limen-Neural/brainstem-daemon/blob/main/Dockerfile#L1-L10). The build setup separates lightweight core builds from full ZeroMQ-enabled builds.
 
 Containerization Pipeline Mapping:
 ```mermaid
 graph LR
     subgraph "Dockerfile Stages"
-        BASE["base(rust:1.98.1-bookworm)"]
+        BASE["base(rust:1.99.0-bookworm)"]
         CORE["core(cargo_check_core)"]
         FULL["full(cargo_check_full)"]
         FINAL["final(USER_appuser)"]

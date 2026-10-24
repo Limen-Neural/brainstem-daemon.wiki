@@ -9,13 +9,19 @@
 | | |
 |--|--|
 | **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-22). |
-| **Tip (main)** | [`6bf26dc`](https://github.com/Limen-Neural/brainstem-daemon/commit/6bf26dc), *experiment(usefulness): pre-registered daemon vs direct-engine workload (#70) (#94)* |
+| **Tip (main)** | [`35090db`](https://github.com/Limen-Neural/brainstem-daemon/commit/35090db), *chore: bump the MSRV pin to Rust 1.99.0 (#102)* |
 | **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
-| **MSRV / Edition** | **Rust 1.98.1** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
+| **MSRV / Edition** | **Rust 1.99.0** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
 | **Key dependencies** | `neuromod = "0.7.0"` (lock: 0.7.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
+
+> [!NOTE]
+> **Updated 2026-10-24 to main @ `35090db`.**
+> - **MSRV 1.99.0** (#102). Rust 1.98.1 became 1.99.0 in `Cargo.toml`, `rust-toolchain.toml`, CI, the package gate, `Dockerfile`, `.devin/blueprint.yaml`, the usefulness runner, and the docs, matching axon-encoder, synaptic-wiring, and corpus-ipc `main`. A 1.98.x toolchain can no longer build the crate. See [5.4](5.4-Local-Review-Gate-and-Contributor-Workflow#msrv-pin-synchronization-rule-across-files).
+> - **libzmq alignment fix.** New `.cargo/config.toml` builds the bundled libzmq with `HAVE_POSIX_MEMALIGN` and a 64-byte cache line on x86_64/aarch64 Linux and macOS, fixing a `corpus-ipc` SIGSEGV under Ubuntu 26.04's x86-64-v3 GCC. External dependents must set the same flags. See [5.1](5.1-Cargo-Manifest-Profiles-and-Feature-Flags#libzmq-alignment-defines-cargoconfigtoml).
+> - The usefulness runner now uses 1.99.0, but the committed results still come from the 1.98.1 run ([4.5](4.5-Usefulness-Experiment)). Checkpoint test fixtures clear stale directories first. No runtime change.
 
 > [!NOTE]
 > **Updated 2026-10-22 to main @ `6bf26dc`.**

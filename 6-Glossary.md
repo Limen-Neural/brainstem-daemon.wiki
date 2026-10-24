@@ -141,7 +141,7 @@ Sources:
 | **R-STDP** | Reward-Modulated Spike-Timing-Dependent Plasticity | Synaptic learning rule configured in loaded engine checkpoints [CHANGELOG.md:99-104](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L99-L104) |
 | **IPC** | Inter-Process Communication | Wire-level message exchange mechanism between daemons [README.md:38-49](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L38-L49) |
 | **PUB/SUB** | Publish / Subscribe | ZeroMQ communication pattern for spine messaging [README.md:22-24](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L22-L24) |
-| **MSRV** | Minimum Supported Rust Version | Pinned strictly to Rust 1.98.1 across the workspace [README.md:98-101](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L98-L101) |
+| **MSRV** | Minimum Supported Rust Version | Pinned strictly to Rust 1.99.0 across the workspace [README.md:100-106](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L100-L106) |
 
 Sources:
 * [README.md:11-101](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L11-L101)

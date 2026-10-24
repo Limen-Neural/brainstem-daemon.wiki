@@ -20,7 +20,7 @@
 |---|---|
 | Crate / binary | `brainstem-daemon` / `brainstem-daemon` (`src/bin/brainstem_daemon.rs`) |
 | Version | 0.3.0 in `Cargo.toml`; **not on crates.io**, no git tag or release |
-| Toolchain | Rust 1.98.1, edition 2024 |
+| Toolchain | Rust 1.99.0, edition 2024 |
 | Features | `default = []` (stub backend), `corpus-ipc` (ZeroMQ SUB/PUB via `corpus-ipc` 0.1.0 and `zmq` 0.10) |
 
 ## Role in the Limen-Neural stack
