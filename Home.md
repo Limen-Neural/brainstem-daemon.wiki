@@ -9,13 +9,17 @@
 | | |
 |--|--|
 | **Version** | **0.3.0** (`Cargo.toml`). **Not on crates.io:** the crates.io API returns "crate `brainstem-daemon` does not exist" (checked 2026-10-22). |
-| **Tip (main)** | [`35090db`](https://github.com/Limen-Neural/brainstem-daemon/commit/35090db), *chore: bump the MSRV pin to Rust 1.99.0 (#102)* |
+| **Tip (main)** | [`d979e27`](https://github.com/Limen-Neural/brainstem-daemon/commit/d979e27), *LIM-1457: Secondary usefulness experiment (independent replication of #70) (#96)* |
 | **Latest git tag / release** | **None.** The repository has no git tags and no GitHub releases. |
 | **MSRV / Edition** | **Rust 1.99.0** (`rust-version`, `rust-toolchain.toml`, CI) / 2024 |
 | **Features** | `default = []` (stub backend), `corpus-ipc` (optional `corpus-ipc` 0.1.0 with `zmq`, plus optional `zmq` 0.10) |
 | **Key dependencies** | `neuromod = "0.7.0"` (lock: 0.7.0), `tokio` 1, `tracing` / `tracing-subscriber`, `sha2` 0.11 |
 | **License** | MIT OR Apache-2.0 |
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
+
+> [!NOTE]
+> **Updated 2026-10-25 to main @ `d979e27`.**
+> - **Secondary usefulness experiment** ([#96](https://github.com/Limen-Neural/brainstem-daemon/pull/96)). `experiments/usefulness-secondary/` is an independent replication of the #70 experiment with its own pre-registered protocol, synthetic untrained fixture, workload, and `usefulness_secondary_*` drivers, measured on Rust 1.99.0 / `neuromod` 0.7.0. All 18 gates pass and it reaches the same decision as the primary; it also reports that nominal `tempo` cuts input drive to 10%. No runtime change. See [4.5](4.5-Usefulness-Experiment#secondary-replication-experimentsusefulness-secondary-96).
 
 > [!NOTE]
 > **Updated 2026-10-24 to main @ `35090db`.**
@@ -99,4 +103,4 @@
 
 ---
 
-*Last refreshed: 2026-10-22 by Wiki Keeper (Grok Bot), written from `main` @ `6bf26dc`.*
+*Last refreshed: 2026-10-25 by Wiki Keeper (Grok Bot), written from `main` @ `d979e27`.*
