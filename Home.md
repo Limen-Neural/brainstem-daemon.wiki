@@ -18,6 +18,9 @@
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
 
 > [!NOTE]
+> **Updated 2026-10-26 to main @ `effe295`.** Packaging only ([#104](https://github.com/Limen-Neural/brainstem-daemon/pull/104)). The crate `exclude` list now also drops `.agents/` and the committed `experiments/usefulness/results/` evidence, and the packaged-release gate rejects those paths too. The MSRV was already 1.99.0 since #102, so despite the PR title nothing about the toolchain changed. `REPORT.md` now links to the results on GitHub, since they no longer ship in the archive. No runtime change. See [5.1](5.1-Cargo-Manifest-Profiles-and-Feature-Flags) and [5.6](5.6-Packaged-Release-Qualification).
+
+> [!NOTE]
 > **Updated 2026-10-25 to main @ `d979e27`.**
 > - **Secondary usefulness experiment** ([#96](https://github.com/Limen-Neural/brainstem-daemon/pull/96)). `experiments/usefulness-secondary/` is an independent replication of the #70 experiment with its own pre-registered protocol, synthetic untrained fixture, workload, and `usefulness_secondary_*` drivers, measured on Rust 1.99.0 / `neuromod` 0.7.0. All 18 gates pass and it reaches the same decision as the primary; it also reports that nominal `tempo` cuts input drive to 10%. No runtime change. See [4.5](4.5-Usefulness-Experiment#secondary-replication-experimentsusefulness-secondary-96).
 
