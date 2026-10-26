@@ -18,7 +18,10 @@
 | **Repo** | https://github.com/Limen-Neural/brainstem-daemon |
 
 > [!NOTE]
-> **Updated 2026-10-26 to main @ `effe295`.** Packaging only ([#104](https://github.com/Limen-Neural/brainstem-daemon/pull/104)). The crate `exclude` list now also drops `.agents/` and the committed `experiments/usefulness/results/` evidence, and the packaged-release gate rejects those paths too. The MSRV was already 1.99.0 since #102, so despite the PR title nothing about the toolchain changed. `REPORT.md` now links to the results on GitHub, since they no longer ship in the archive. No runtime change. See [5.1](5.1-Cargo-Manifest-Profiles-and-Feature-Flags) and [5.6](5.6-Packaged-Release-Qualification).
+> **Updated 2026-10-26 to main @ `9a191be`.** Live mode now has a supported checkpoint ([#105](https://github.com/Limen-Neural/brainstem-daemon/pull/105), closes #82): a committed synthetic sidecar, `tests/fixtures/live/snn_model.json` (16 LIF × 16 channels, no `output_weights`, not a trained model), with provenance and SHA-256 in `tests/fixtures/live/MANIFEST.md`. `tests/live_fixture.rs` runs live restore, input, ticks, spike output, and shutdown on it through the public API, and the packaged-release gate now starts the installed daemon in live mode on the packaged copy and requires `/readyz` and a clean SIGTERM exit. No runtime change. See [2.4](2.4-Checkpoint-Loading-and-Model-Provenance#committed-live-fixture-105) and [5.6](5.6-Packaged-Release-Qualification).
+
+> [!NOTE]
+> **Earlier on 2026-10-26, main @ `effe295`.** Packaging only ([#104](https://github.com/Limen-Neural/brainstem-daemon/pull/104)). The crate `exclude` list now also drops `.agents/` and the committed `experiments/usefulness/results/` evidence, and the packaged-release gate rejects those paths too. The MSRV was already 1.99.0 since #102, so despite the PR title nothing about the toolchain changed. `REPORT.md` now links to the results on GitHub, since they no longer ship in the archive. No runtime change. See [5.1](5.1-Cargo-Manifest-Profiles-and-Feature-Flags) and [5.6](5.6-Packaged-Release-Qualification).
 
 > [!NOTE]
 > **Updated 2026-10-25 to main @ `d979e27`.**

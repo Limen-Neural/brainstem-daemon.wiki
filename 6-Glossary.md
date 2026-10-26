@@ -122,7 +122,7 @@ Configuration parameter distinguishing between live execution mode (which requir
 A boolean mask vector accompanying stimulus batches in `corpus-ipc` payloads, preserved through ingress validation to indicate valid versus masked sensor channels [src/ingress/corpus.rs:186-190](https://github.com/Limen-Neural/brainstem-daemon/blob/main/src/ingress/corpus.rs#L186-L190).
 
 ### Distill sidecar (`snn_model.json`)
-The exported spiking neural network checkpoint file (e.g., from Hugging Face `rmems/Spikenaut-SNN`) loaded and validated by `restore_network` prior to entering the tick loop [CHANGELOG.md:41-46](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L41-L46).
+The exported spiking neural network checkpoint file loaded and validated by `restore_network` prior to entering the tick loop [CHANGELOG.md:41-46](https://github.com/Limen-Neural/brainstem-daemon/blob/main/CHANGELOG.md?plain=1#L41-L46). The Hugging Face `rmems/Spikenaut-SNN` sidecar is the intended source but currently fails closed because it carries `output_weights`; the supported live checkpoint is the committed synthetic fixture `tests/fixtures/live/snn_model.json` (#105).
 
 Sources:
 * [README.md:28-57](https://github.com/Limen-Neural/brainstem-daemon/blob/main/README.md?plain=1#L28-L57)
